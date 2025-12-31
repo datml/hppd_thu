@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday Thư 🎂</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <audio id="eatSound" src="eat.mp3" preload="auto"></audio>
+  <audio id="bgMusic" src="bg-music.mp3" loop preload="auto"></audio>
+
+  <div id="container">
+    <h1>🎉 Happy Birthday Thư 🎉</h1>
+    <h2>Hứng Quà May Mắn 🎁</h2>
+    
+    <canvas id="gameCanvas" width="400" height="500"></canvas>
+    
+    <h3 id="scoreDisplay">Điểm: 0</h3>
+
+    <div id="buttons">
+      <button id="startBtn">▶️ Bắt đầu hứng</button>
+      <button id="toggleMusicBtn" onclick="toggleMusic()">🎵 Nhạc</button>
+      <button id="restartBtn" style="display: none;">🔁 Chơi Lại</button>
+      <button id="tutorialBtn" onclick="showTutorial()">❓ Cách chơi</button>
+    </div>
+  </div>
+  
+  <div id="wishPopup" class="wish-popup">
+    <div class="wish-popup-content">
+      <p id="wishPopupText" style="font-size: 1.4rem; font-weight: bold; color: #d81b60; margin-bottom: 20px;"></p>
+      <p id="continueInstruction" style="opacity: 0; transition: opacity 0.5s; color: #666; font-style: italic;">
+        (Chạm vào màn hình để tiếp tục)
+      </p>
+    </div>
+  </div>
+  
+  <div id="celebration">
+    <img src="thu.jpg" alt="Chúc mừng Thư" />
+    <h2>🎈🎉 Chúc Thư tuổi 22 rực rỡ! 🎉🎈</h2>
+    <p id="finalWishText"></p>
+    <button onclick="restartGame()" class="celebration-btn">Chơi lại từ đầu</button>
+  </div>
+  
+  <div id="tutorialPopup" class="tutorial-popup">
+    <div class="tutorial-popup-content">
+      <h3>📖 Cách chơi:</h3>
+      <p>👆 <b>Di chuột</b> hoặc <b>Vuốt ngón tay</b> qua lại để di chuyển giỏ.</p>
+      <p>🎁 Hứng: Quà, Tim, Sao (+1 điểm).</p>
+      <p>💣 Né: Bom, Deadline (Thua ngay lập tức).</p>
+      <button onclick="hideTutorial()">Đã hiểu</button>
+    </div>
+  </div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
